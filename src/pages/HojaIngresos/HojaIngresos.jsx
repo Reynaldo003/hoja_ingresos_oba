@@ -102,8 +102,7 @@ function EmptyState() {
     return (
         <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
             <ClipboardList className="mb-3 h-7 w-7" style={{ color: COLOR.inkFaint }} />
-            <p className="text-[13px] font-semibold" style={{ color: COLOR.inkSoft }}>
-                No hay registros con los filtros seleccionados
+            <p className="text-[13px] font-medium" style={{ color: COLOR.inkSoft }}>                No hay registros con los filtros seleccionados
             </p>
             <p className="mt-1 text-[12px]" style={{ color: COLOR.inkFaint }}>
                 Ajusta la búsqueda o el rango de fechas para ver más resultados.
@@ -126,11 +125,11 @@ function FilterBlock({ label, children }) {
 function Field({ label, children }) {
     return (
         <div>
-            <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide" style={{ color: COLOR.inkFaint }}>
+            <div className="mb-1 text-[11px] font-medium uppercase tracking-wide" style={{ color: COLOR.inkFaint }}>
                 {label}
             </div>
-            <div className="text-[13.5px] font-semibold" style={{ color: COLOR.ink }}>
-                {children || <span style={{ color: COLOR.inkFaint, fontWeight: 500 }}>—</span>}
+            <div className="text-[13.5px] font-normal" style={{ color: COLOR.ink }}>
+                {children || <span style={{ color: COLOR.inkFaint, fontWeight: 400 }}>—</span>}
             </div>
         </div>
     );
@@ -167,8 +166,7 @@ function Modal({ open, title, subtitle, onClose, children }) {
                         <div className="flex justify-end border-t px-5 py-4" style={{ borderColor: COLOR.line }}>
                             <button
                                 type="button" onClick={onClose}
-                                className="inline-flex items-center justify-center rounded-2xl border px-4 py-2 text-[13px] font-semibold"
-                                style={{ borderColor: COLOR.line, color: COLOR.inkSoft }}
+                                className="inline-flex items-center justify-center rounded-2xl border px-4 py-2 text-[13px] font-medium" style={{ borderColor: COLOR.line, color: COLOR.inkSoft }}
                             >
                                 Cerrar
                             </button>
@@ -188,8 +186,7 @@ function BooleanButton({ row, field, updatingInline, onToggle }) {
         <button
             type="button" disabled={isUpdating}
             onClick={(event) => { event.stopPropagation(); onToggle(row, field); }}
-            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-opacity"
-            style={{
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-opacity" style={{
                 background: value ? COLOR.brand : COLOR.surface, borderColor: COLOR.brand,
                 color: value ? COLOR.surface : COLOR.brand, opacity: isUpdating ? 0.6 : 1,
                 cursor: isUpdating ? "not-allowed" : "pointer",
@@ -210,8 +207,8 @@ function MetricCard({ icon: Icon, label, value, hint }) {
                 </div>
                 <div className="min-w-0">
                     <div className="text-[26px] font-semibold leading-none tabular-nums" style={{ color: COLOR.brand }}>{value}</div>
-                    <div className="mt-1 text-[12px] font-semibold" style={{ color: COLOR.brand }}>{label}</div>
-                    <div className="mt-1 text-[11px] font-semibold" style={{ color: COLOR.inkFaint }}>{hint}</div>
+                    <div className="mt-1 text-[12px] font-medium" style={{ color: COLOR.brand }}>{label}</div>
+                    <div className="mt-1 text-[11px] font-normal" style={{ color: COLOR.inkFaint }}>{hint}</div>
                 </div>
             </div>
         </div>
@@ -373,21 +370,21 @@ export default function HojaRegistros() {
     }, [filtered, sort]);
 
     const citasDelDia = useMemo(() => {
-    if (vista !== "agenda") return filtered;
-    return (rows || []).filter((row) => {
-        if (!row.fecha_ingreso) return false;
-        return mexicoYMD(row.fecha_ingreso) === selectedDate;
-    });
-}, [rows, vista, selectedDate, filtered]);
+        if (vista !== "agenda") return filtered;
+        return (rows || []).filter((row) => {
+            if (!row.fecha_ingreso) return false;
+            return mexicoYMD(row.fecha_ingreso) === selectedDate;
+        });
+    }, [rows, vista, selectedDate, filtered]);
 
     const metricas = useMemo(() => {
-    const total = citasDelDia.length;
-    const citados = citasDelDia.filter((r) => boolFromAny(r.citado)).length;
-    const asistencias = citasDelDia.filter((r) => boolFromAny(r.asistencia)).length;
-    const clientes = new Set(citasDelDia.map((r) => getTelefono(r)).filter(Boolean)).size;
-    const tasa = citados > 0 ? Math.round((asistencias / citados) * 100) : 0;
-    return { total, citados, asistencias, clientes, tasa };
-}, [citasDelDia]);
+        const total = citasDelDia.length;
+        const citados = citasDelDia.filter((r) => boolFromAny(r.citado)).length;
+        const asistencias = citasDelDia.filter((r) => boolFromAny(r.asistencia)).length;
+        const clientes = new Set(citasDelDia.map((r) => getTelefono(r)).filter(Boolean)).size;
+        const tasa = citados > 0 ? Math.round((asistencias / citados) * 100) : 0;
+        return { total, citados, asistencias, clientes, tasa };
+    }, [citasDelDia]);
 
     function toggleSort(key) {
         setSort((prev) => {
@@ -461,12 +458,12 @@ export default function HojaRegistros() {
             <section className="mb-4 text-[#131E5C]">
                 <div className="grid gap-5 py-5 lg:grid-cols-[minmax(0,1fr)_auto]">
                     <div className="min-w-0">
-    <div className="flex items-center gap-3">
-        <img src={logoVW} alt="Volkswagen" className="h-11 w-11 shrink-0 object-contain md:h-14 md:w-14" />
-        <h1 className="text-[32px] font-semibold leading-none tracking-[-0.045em] md:text-[46px]">
-            Hoja de Ingresos
-        </h1>
-            </div>
+                        <div className="flex items-center gap-3">
+                            <img src={logoVW} alt="Volkswagen" className="h-11 w-11 shrink-0 object-contain md:h-14 md:w-14" />
+                            <h1 className="text-[32px] font-semibold leading-none tracking-[-0.045em] md:text-[46px]">
+                                Hoja de Ingresos
+                            </h1>
+                        </div>
 
                         <p className="mt-3 max-w-2xl text-[13px] font-medium leading-6">
                             Control diario de ingresos de servicio Volkswagen R&amp;R — {formatFechaLarga(selectedDate)} · {AGENCIA_LABEL}
@@ -558,8 +555,7 @@ export default function HojaRegistros() {
                         </div>
 
                         <div className="mt-2.5 flex items-center gap-1.5 text-[11.5px]" style={{ color: COLOR.inkFaint }}>
-                            <span className="font-semibold" style={{ color: COLOR.ink }}>{sorted.length}</span>
-                            registro{sorted.length === 1 ? "" : "s"} encontrado{sorted.length === 1 ? "" : "s"}
+                            <span className="font-medium" style={{ color: COLOR.ink }}>{sorted.length}</span>                            registro{sorted.length === 1 ? "" : "s"} encontrado{sorted.length === 1 ? "" : "s"}
                         </div>
                     </div>
 
@@ -601,8 +597,7 @@ export default function HojaRegistros() {
                                             >
                                                 <td className="whitespace-nowrap px-4 py-2.5 tabular-nums" style={{ color: COLOR.inkSoft }}>{formatDate(row.fecha_ingreso)}</td>
                                                 <td className="whitespace-nowrap px-4 py-2.5">
-                                                    <div className="font-semibold" style={{ color: COLOR.ink }}>{getClienteNombre(row)}</div>
-                                                    <div className="text-[11px]" style={{ color: COLOR.inkFaint }}>{getTelefono(row)}</div>
+                                                    <div className="font-medium" style={{ color: COLOR.ink }}>{getClienteNombre(row)}</div>                                                    <div className="text-[11px]" style={{ color: COLOR.inkFaint }}>{getTelefono(row)}</div>
                                                 </td>
                                                 <td className="whitespace-nowrap px-4 py-2.5"><BooleanButton row={row} field="asistencia" updatingInline={updatingInline} onToggle={patchBoolean} /></td>
                                                 <td className="whitespace-nowrap px-4 py-2.5" style={{ color: COLOR.ink }}>{row.asesor || "—"}</td>
